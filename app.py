@@ -4,8 +4,12 @@ from search import best_lines, read_pdf, search
 
 st.title("DocMind")
 st.caption("Ask questions about your college notes")
-key = st.sidebar.text_input("Gemini API key", type="password")
-st.sidebar.caption("With a key, matching pages are sent to Google. Don't use private documents.")
+try:
+    key = st.secrets["GEMINI_API_KEY"]  # kept on the server, never in the code
+except Exception:
+    key = ""
+if key:
+    st.info("Matching pages are sent to Google's AI. Don't upload private documents.")
 
 files = st.file_uploader("Upload PDF notes", type="pdf", accept_multiple_files=True)
 chunks = []

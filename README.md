@@ -6,7 +6,7 @@ Upload PDF notes and ask a question. DocMind shows the best matching passages wi
     streamlit run app.py
 
 ## Limitations
-Passage search matches words rather than meaning. Written answers need a Gemini API key. Scanned pages are not supported.
+Passage search matches words rather than meaning. Written answers need GEMINI_API_KEY in Streamlit secrets. Scanned pages are not supported.
 
 ## AI disclosure
 The first version of this code was written with Claude.
